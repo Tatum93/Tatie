@@ -1,0 +1,27 @@
+name: Assemble Scabo 2026 release
+on:
+  push:
+    branches: [scabo-2026-staging]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    if: github.event.head_commit.message == 'Stage Scabo 2026 complete package'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and assemble the approved release
+        shell: bash
+        run: |
+          set -euo pipefail
+          zip="$RUNNER_TEMP/scabo-2026.zip"
+          for part in .scabo-staging/payload-*.b64; do base64 -d "$part"; done > "$zip"
+          echo "8cc5f9dccbabc183e0f2e876c40bc6165eec949ccd3ae3edb5ac1df2c8367ca6  $zip" | sha256sum -c -
+          git checkout --detach 4d570912412f9fad9203ae3410d5509c06034af7
+          unzip -oq "$zip"
+          git add index.html 2025.html 2026/
+          test "$(git write-tree)" = "ab09ba79b912d16b5c8dbddc1bf036a11b4a7907"
+          git -c user.name='Scabo release' -c user.email='192479914+Tatum93@users.noreply.github.com' commit -m 'Publish Scabo 2026 Christmas slideshow and preserve 2025 archive'
+          git push origin HEAD:refs/heads/scabo-2026-release
