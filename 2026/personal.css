@@ -32,3 +32,9 @@ body[data-season=autumn]{--paper:#f5ede4;--gold:#a36545;--green:#594c36}
 .full-media img,.full-media video{width:100%;height:100%;max-height:100%;object-fit:contain;display:block}.full-media video{background:#111512}
 .full-media .live-btn{bottom:max(18px,env(safe-area-inset-bottom));z-index:3}
 @media(max-width:720px){.media-tools{font-size:12px}.media-tools .pill{padding:7px 9px}.full-top{font-size:12px}.full-arrow{width:40px;height:52px;font-size:31px}}
+
+/* Keep the expand affordance completely separate from native video controls. */
+.memory > .media-tools{max-width:none;padding:8px 14px;background:var(--cream);border-bottom:1px solid var(--line);flex-shrink:0;flex-wrap:nowrap;min-height:58px}
+.memory > .media-tools .pill{min-height:44px;padding:8px 12px;font-size:13px}
+#fullOpen{background:var(--green);border-color:var(--green);color:#fff;font-weight:650;min-width:112px}
+@media(max-width:420px){.memory > .media-tools{padding:6px 8px;gap:5px}.memory > .media-tools .pill{padding:5px 8px;font-size:12px}#fullOpen{min-width:100px}.media-actions{gap:4px}}
