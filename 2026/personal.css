@@ -38,3 +38,10 @@ body[data-season=autumn]{--paper:#f5ede4;--gold:#a36545;--green:#594c36}
 .memory > .media-tools .pill{min-height:44px;padding:8px 12px;font-size:13px}
 #fullOpen{background:var(--green);border-color:var(--green);color:#fff;font-weight:650;min-width:112px}
 @media(max-width:420px){.memory > .media-tools{padding:6px 8px;gap:5px}.memory > .media-tools .pill{padding:5px 8px;font-size:12px}#fullOpen{min-width:100px}.media-actions{gap:4px}}
+
+/* Keep the memory caption with every item, including the full-screen photo viewer. */
+.full-note{flex:none;max-height:30%;overflow:auto;overscroll-behavior:contain;background:#111512;border-top:1px solid #ffffff20;padding:10px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));width:100%;text-align:center;scrollbar-width:thin}
+.full-note[hidden],.full-note :empty{display:none}
+.full-date{font-size:11px;letter-spacing:.02em;color:#c4c9c2;margin-bottom:4px}
+.full-caption{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45;margin:0 auto;max-width:780px;color:#f5f3ef}
+@media(max-width:720px){.full-caption{font-size:13px}.full-note{padding-top:8px;max-height:32%}}
